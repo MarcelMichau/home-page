@@ -5,11 +5,11 @@
   "description": "Personal Website for Marcel Michau",
   "main": "n/a",
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/cli": "^4.3.5",
     "@types/node": "^26.6.11",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.171.0"
   },
   "scripts": {
     "start": "pnpm exec wrangler pages dev src --port 8788",
