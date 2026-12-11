@@ -97,10 +97,10 @@ test.describe('Portfolio Website', () => {
       await expect(actionsLink).toHaveAttribute('href', 'https://github.com/features/actions');
     });
 
-    await test.step('Verify Cloudflare Pages link', async () => {
-      const cloudflareLink = page.getByRole('link', { name: 'Cloudflare Pages' });
-      await expect(cloudflareLink).toHaveText('Cloudflare Pages');
-      await expect(cloudflareLink).toHaveAttribute('href', 'https://pages.cloudflare.com/');
+    await test.step('Verify Cloudflare Workers link', async () => {
+      const cloudflareLink = page.getByRole('link', { name: 'Cloudflare Workers' });
+      await expect(cloudflareLink).toHaveText('Cloudflare Workers');
+      await expect(cloudflareLink).toHaveAttribute('href', 'https://workers.cloudflare.com/');
     });
 
     await test.step('Verify GitHub repository link', async () => {
