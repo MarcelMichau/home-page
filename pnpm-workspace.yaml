@@ -4,7 +4,11 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - wrangler@4.143.0 || 4.143.1 || 4.144.0
-  - miniflare@5.20260926.1-alpha
+  - wrangler@4.143.0 || 4.143.1 || 4.144.0 || 4.173.1
+  - miniflare@5.20260926.1-alpha || 5.20261208.1
+  - "@cloudflare/workers-utils@0.64.0"
+  - "@playwright/test@1.66.0"
+  - playwright-core@1.66.0
+  - playwright@1.66.0
 overrides:
   undici@>=7.28.0 <7.29.1: ^7.29.1
