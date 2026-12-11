@@ -11,5 +11,10 @@ export default defineConfig({
     // the Wrangler version pinned in pnpm-lock.yaml. Update it periodically as
     // Wrangler releases add support for newer Workers runtime dates.
     compatibilityDate: "2026-12-08",
+    domains: ["marcelmichau.dev"],
+    // Adding domains turns workers.dev and Preview URLs off by default; keep
+    // them on so branch Previews (cf previews deploy) still get URLs.
+    workersDev: true,
+    previewUrls: true,
   },
 });
