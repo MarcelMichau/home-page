@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: 24.24.0
+  NODE_VERSION: 26.15.0
 
 jobs:
   test:
