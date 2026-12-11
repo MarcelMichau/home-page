@@ -1,4 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+// clock.install() starts a clock that keeps moving with real time, and
+// pauseAt() cannot move backwards. Installing at the target instant races the
+// next call: any elapsed millisecond puts the target in the past. Install a
+// minute earlier so pauseAt() always moves forward; no page is loaded yet, so
+// no timers are pending.
+async function pauseClockAt(page: Page, time: string) {
+  const target = new Date(time);
+  await page.clock.install({ time: new Date(target.getTime() - 60_000) });
+  await page.clock.pauseAt(target);
+}
 
 test.describe('Weekday theme', () => {
   test.use({ timezoneId: 'Europe/Berlin' });
@@ -16,8 +27,7 @@ test.describe('Weekday theme', () => {
 
   for (const { theme, time, background } of weekdays) {
     test(`Applies the ${theme} palette using the local weekday`, async ({ page }) => {
-      await page.clock.install({ time: new Date(time) });
-      await page.clock.pauseAt(new Date(time));
+      await pauseClockAt(page, time);
       await page.goto('/');
 
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
@@ -26,8 +36,7 @@ test.describe('Weekday theme', () => {
   }
 
   test('Refreshes at successive ordinary local midnights', async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-07-05T21:59:59Z') });
-    await page.clock.pauseAt(new Date('2026-07-05T21:59:59Z'));
+    await pauseClockAt(page, '2026-07-05T21:59:59Z');
     await page.goto('/');
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'sun');
@@ -43,8 +52,7 @@ test.describe('Weekday theme', () => {
   });
 
   test('Refreshes at local midnight after daylight-saving spring-forward', async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-03-28T22:59:59Z') });
-    await page.clock.pauseAt(new Date('2026-03-28T22:59:59Z'));
+    await pauseClockAt(page, '2026-03-28T22:59:59Z');
     await page.goto('/');
 
     await test.step('Saturday changes to Sunday at local midnight', async () => {
@@ -63,8 +71,7 @@ test.describe('Weekday theme', () => {
   });
 
   test('Refreshes at local midnight after daylight-saving fall-back', async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-10-24T21:59:59Z') });
-    await page.clock.pauseAt(new Date('2026-10-24T21:59:59Z'));
+    await pauseClockAt(page, '2026-10-24T21:59:59Z');
     await page.goto('/');
 
     await test.step('Saturday changes to Sunday at local midnight', async () => {
