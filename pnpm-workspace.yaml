@@ -10,5 +10,6 @@ minimumReleaseAgeExclude:
   - "@playwright/test@1.66.0"
   - playwright-core@1.66.0
   - playwright@1.66.0
+  - cf@1.2.0
 overrides:
   undici@>=7.28.0 <7.29.1: ^7.29.1
