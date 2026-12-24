@@ -4,7 +4,7 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - wrangler@4.143.0 || 4.143.1 || 4.144.0 || 4.173.1 || 4.174.0 || 4.176.1
+  - wrangler@4.143.0 || 4.143.1 || 4.144.0 || 4.173.1 || 4.174.0 || 4.176.1 || 4.177.0
   - miniflare@5.20260926.1-alpha || 5.20261208.1 || 5.20261210.0 || 5.20261217.0
   - "@cloudflare/workers-utils@0.64.0 || 0.65.0 || 0.67.1"
   - "@playwright/test@1.66.0"
